@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "updatedAt": "2026-04-05T12:10:40.510Z",
+  "subprojects": [
+    {
+      "name": "website",
+      "relativeDir": "apps/website",
+      "templateId": "web-ssg-astro",
+      "packageManager": "pnpm",
+      "createdAt": "2026-04-05T12:10:40.510Z",
+      "updatedAt": "2026-04-05T12:10:40.510Z"
+    }
+  ]
+}
