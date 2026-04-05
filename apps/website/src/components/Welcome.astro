@@ -1,0 +1,412 @@
+---
+---
+
+<div class="max-w-4xl mx-auto p-8 space-y-12">
+	<!-- Header -->
+	<header class="text-center space-y-4">
+		<h1 class="text-6xl font-bold bg-gradient-to-r from-primary-600 to-primary-400 bg-clip-text text-transparent">
+			Frontend SSG Template
+		</h1>
+		<p class="text-xl text-secondary-600 max-w-2xl mx-auto">
+			A modern Astro template with Tailwind CSS, design tokens, API utilities, and development tooling
+		</p>
+	</header>
+
+	<!-- Design Tokens Demo -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">Design Tokens</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+			<!-- Color Palette -->
+			<div class="space-y-3">
+				<h3 class="text-lg font-semibold text-secondary-700">Primary</h3>
+				<div class="space-y-2">
+					<div class="w-full h-8 bg-primary-100 rounded flex items-center justify-center text-xs">100</div>
+					<div class="w-full h-8 bg-primary-300 rounded flex items-center justify-center text-xs">300</div>
+					<div class="w-full h-8 bg-primary-500 rounded flex items-center justify-center text-xs text-white">500</div>
+					<div class="w-full h-8 bg-primary-700 rounded flex items-center justify-center text-xs text-white">700</div>
+					<div class="w-full h-8 bg-primary-900 rounded flex items-center justify-center text-xs text-white">900</div>
+				</div>
+			</div>
+
+			<div class="space-y-3">
+				<h3 class="text-lg font-semibold text-secondary-700">Success</h3>
+				<div class="space-y-2">
+					<div class="w-full h-8 bg-success-100 rounded flex items-center justify-center text-xs">100</div>
+					<div class="w-full h-8 bg-success-300 rounded flex items-center justify-center text-xs">300</div>
+					<div class="w-full h-8 bg-success-500 rounded flex items-center justify-center text-xs text-white">500</div>
+					<div class="w-full h-8 bg-success-700 rounded flex items-center justify-center text-xs text-white">700</div>
+					<div class="w-full h-8 bg-success-900 rounded flex items-center justify-center text-xs text-white">900</div>
+				</div>
+			</div>
+
+			<div class="space-y-3">
+				<h3 class="text-lg font-semibold text-secondary-700">Warning</h3>
+				<div class="space-y-2">
+					<div class="w-full h-8 bg-warning-100 rounded flex items-center justify-center text-xs">100</div>
+					<div class="w-full h-8 bg-warning-300 rounded flex items-center justify-center text-xs">300</div>
+					<div class="w-full h-8 bg-warning-500 rounded flex items-center justify-center text-xs text-white">500</div>
+					<div class="w-full h-8 bg-warning-700 rounded flex items-center justify-center text-xs text-white">700</div>
+					<div class="w-full h-8 bg-warning-900 rounded flex items-center justify-center text-xs text-white">900</div>
+				</div>
+			</div>
+
+			<div class="space-y-3">
+				<h3 class="text-lg font-semibold text-secondary-700">Error</h3>
+				<div class="space-y-2">
+					<div class="w-full h-8 bg-error-100 rounded flex items-center justify-center text-xs">100</div>
+					<div class="w-full h-8 bg-error-300 rounded flex items-center justify-center text-xs">300</div>
+					<div class="w-full h-8 bg-error-500 rounded flex items-center justify-center text-xs text-white">500</div>
+					<div class="w-full h-8 bg-error-700 rounded flex items-center justify-center text-xs text-white">700</div>
+					<div class="w-full h-8 bg-error-900 rounded flex items-center justify-center text-xs text-white">900</div>
+				</div>
+			</div>
+
+			<div class="space-y-3">
+				<h3 class="text-lg font-semibold text-secondary-700">Secondary</h3>
+				<div class="space-y-2">
+					<div class="w-full h-8 bg-secondary-100 rounded flex items-center justify-center text-xs">100</div>
+					<div class="w-full h-8 bg-secondary-300 rounded flex items-center justify-center text-xs">300</div>
+					<div class="w-full h-8 bg-secondary-500 rounded flex items-center justify-center text-xs text-white">500</div>
+					<div class="w-full h-8 bg-secondary-700 rounded flex items-center justify-center text-xs text-white">700</div>
+					<div class="w-full h-8 bg-secondary-900 rounded flex items-center justify-center text-xs text-white">900</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Component Examples -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">UI Components</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+			<!-- Buttons -->
+			<div class="space-y-4 p-6 border border-secondary-200 rounded-xl">
+				<h3 class="text-lg font-semibold text-secondary-700">Buttons</h3>
+				<div class="space-y-3">
+					<button class="w-full px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors">
+						Primary Button
+					</button>
+					<button class="w-full px-4 py-2 border border-primary-500 text-primary-500 rounded-lg hover:bg-primary-50 transition-colors">
+						Secondary Button
+					</button>
+					<button class="w-full px-4 py-2 bg-success-500 text-white rounded-lg hover:bg-success-600 transition-colors">
+						Success Button
+					</button>
+					<button class="w-full px-4 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors">
+						Error Button
+					</button>
+				</div>
+			</div>
+
+			<!-- Cards -->
+			<div class="space-y-4 p-6 border border-secondary-200 rounded-xl">
+				<h3 class="text-lg font-semibold text-secondary-700">Cards</h3>
+				<div class="p-4 bg-white border border-secondary-200 rounded-lg shadow-sm">
+					<h4 class="font-semibold text-secondary-800">Card Title</h4>
+					<p class="text-sm text-secondary-600 mt-2">This is a simple card component with shadow and border.</p>
+				</div>
+				<div class="p-4 bg-gradient-to-br from-primary-50 to-primary-100 border border-primary-200 rounded-lg">
+					<h4 class="font-semibold text-primary-800">Gradient Card</h4>
+					<p class="text-sm text-primary-700 mt-2">This card uses gradient background.</p>
+				</div>
+			</div>
+
+			<!-- Form Elements -->
+			<div class="space-y-4 p-6 border border-secondary-200 rounded-xl">
+				<h3 class="text-lg font-semibold text-secondary-700">Form Elements</h3>
+				<div class="space-y-3">
+					<input 
+						type="text" 
+						placeholder="Text input" 
+						class="w-full px-3 py-2 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+					>
+					<select class="w-full px-3 py-2 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500">
+						<option>Select option</option>
+						<option>Option 1</option>
+						<option>Option 2</option>
+					</select>
+					<textarea 
+						placeholder="Textarea" 
+						rows="3"
+						class="w-full px-3 py-2 border border-secondary-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-500"
+					></textarea>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- API Demo -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">API Integration Demo</h2>
+		<div class="p-6 border border-secondary-200 rounded-xl">
+			<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+				<div class="space-y-4">
+					<h3 class="text-lg font-semibold text-secondary-700">Test API Calls</h3>
+					<div class="space-y-3">
+						<button 
+							id="get-test" 
+							class="w-full px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
+						>
+							Test GET Request
+						</button>
+						<button 
+							id="post-test" 
+							class="w-full px-4 py-2 bg-success-500 text-white rounded-lg hover:bg-success-600 transition-colors"
+						>
+							Test POST Request
+						</button>
+					</div>
+				</div>
+				<div class="space-y-4">
+					<h3 class="text-lg font-semibold text-secondary-700">Response</h3>
+					<div 
+						id="api-response" 
+						class="p-4 bg-secondary-50 border border-secondary-200 rounded-lg min-h-32 font-mono text-sm"
+					>
+						Click a button to test API calls
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Toast & Error Handling Demo -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">Toast 通知 & 错误处理演示</h2>
+		<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+			<!-- Toast Demo -->
+			<div class="p-6 border border-secondary-200 rounded-xl">
+				<h3 class="text-lg font-semibold text-secondary-700 mb-4">Toast 通知</h3>
+				<div class="space-y-3">
+					<button 
+						id="toast-success" 
+						class="w-full px-4 py-2 bg-success-500 text-white rounded-lg hover:bg-success-600 transition-colors"
+					>
+						✅ 成功通知
+					</button>
+					<button 
+						id="toast-warning" 
+						class="w-full px-4 py-2 bg-warning-500 text-white rounded-lg hover:bg-warning-600 transition-colors"
+					>
+						⚠️ 警告通知
+					</button>
+					<button 
+						id="toast-error" 
+						class="w-full px-4 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors"
+					>
+						❌ 错误通知
+					</button>
+					<button 
+						id="toast-info" 
+						class="w-full px-4 py-2 bg-primary-500 text-white rounded-lg hover:bg-primary-600 transition-colors"
+					>
+						ℹ️ 信息通知
+					</button>
+				</div>
+			</div>
+
+			<!-- Error Testing -->
+			<div class="p-6 border border-secondary-200 rounded-xl">
+				<h3 class="text-lg font-semibold text-secondary-700 mb-4">错误监控测试</h3>
+				<div class="space-y-3">
+					<button 
+						id="test-js-error" 
+						class="w-full px-4 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors"
+					>
+						🐛 JavaScript 错误
+					</button>
+					<button 
+						id="test-promise-rejection" 
+						class="w-full px-4 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors"
+					>
+						💥 Promise 错误
+					</button>
+					<button 
+						id="test-network-error" 
+						class="w-full px-4 py-2 bg-error-500 text-white rounded-lg hover:bg-error-600 transition-colors"
+					>
+						🌐 网络错误
+					</button>
+					<button 
+						id="test-sentry-capture" 
+						class="w-full px-4 py-2 bg-warning-500 text-white rounded-lg hover:bg-warning-600 transition-colors"
+					>
+						📊 手动上报错误
+					</button>
+				</div>
+				<div class="mt-4 text-sm text-secondary-600">
+					<p><strong>注意：</strong>这些按钮会故意触发错误用于测试Sentry错误监控系统。</p>
+				</div>
+			</div>
+		</div>
+
+		<!-- Toast清理 -->
+		<div class="p-4 bg-secondary-50 border border-secondary-200 rounded-lg">
+			<div class="flex items-center justify-between">
+				<span class="text-sm text-secondary-700">Toast 管理</span>
+				<button 
+					id="clear-toasts" 
+					class="px-3 py-1 text-sm bg-secondary-500 text-white rounded hover:bg-secondary-600 transition-colors"
+				>
+					清除所有通知
+				</button>
+			</div>
+		</div>
+	</section>
+
+	<!-- Animations Demo -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">Animations</h2>
+		<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+			<div class="p-6 border border-secondary-200 rounded-xl text-center">
+				<div class="w-16 h-16 bg-primary-500 rounded-full mx-auto mb-4 animate-bounce-slow"></div>
+				<p class="text-secondary-600">Bounce Animation</p>
+			</div>
+			<div class="p-6 border border-secondary-200 rounded-xl text-center">
+				<div class="w-16 h-16 bg-success-500 rounded-full mx-auto mb-4 animate-fade-in"></div>
+				<p class="text-secondary-600">Fade In Animation</p>
+			</div>
+			<div class="p-6 border border-secondary-200 rounded-xl text-center">
+				<div class="w-16 h-16 bg-warning-500 rounded-full mx-auto mb-4 animate-slide-up"></div>
+				<p class="text-secondary-600">Slide Up Animation</p>
+			</div>
+		</div>
+	</section>
+
+	<!-- Tech Stack -->
+	<section class="space-y-6">
+		<h2 class="text-3xl font-bold text-secondary-800">Tech Stack</h2>
+		<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+			<div class="p-4 bg-gradient-to-br from-blue-50 to-blue-100 rounded-lg text-center">
+				<div class="text-2xl font-bold text-blue-600">Astro</div>
+				<div class="text-sm text-blue-700">SSG Framework</div>
+			</div>
+			<div class="p-4 bg-gradient-to-br from-cyan-50 to-cyan-100 rounded-lg text-center">
+				<div class="text-2xl font-bold text-cyan-600">Tailwind</div>
+				<div class="text-sm text-cyan-700">CSS Framework</div>
+			</div>
+			<div class="p-4 bg-gradient-to-br from-green-50 to-green-100 rounded-lg text-center">
+				<div class="text-2xl font-bold text-green-600">Biome</div>
+				<div class="text-sm text-green-700">Linting & Formatting</div>
+			</div>
+			<div class="p-4 bg-gradient-to-br from-purple-50 to-purple-100 rounded-lg text-center">
+				<div class="text-2xl font-bold text-purple-600">TypeScript</div>
+				<div class="text-sm text-purple-700">Type Safety</div>
+			</div>
+		</div>
+	</section>
+</div>
+
+<script>
+	import { api } from '../utils/api';
+	import { showToast, handleError, toast } from '../utils/toast';
+	import * as Sentry from '@sentry/astro';
+
+	// 将toast和Sentry添加到window对象供全局使用
+	(window as any).toast = toast;
+	(window as any).Sentry = Sentry;
+
+	function updateResponse(data: unknown) {
+		const responseEl = document.getElementById('api-response');
+		if (responseEl) {
+			responseEl.textContent = JSON.stringify(data, null, 2);
+		}
+	}
+
+	// API测试
+	document.getElementById('get-test')?.addEventListener('click', async () => {
+		try {
+			updateResponse({ status: 'loading', message: 'Making GET request...' });
+			const response = await api.get('https://jsonplaceholder.typicode.com/posts/1');
+			updateResponse(response);
+			showToast.success('GET请求成功', '数据获取完成');
+		} catch (error) {
+			updateResponse({ error: error instanceof Error ? error.message : 'Unknown error' });
+			handleError(error, 'GET请求');
+		}
+	});
+
+	document.getElementById('post-test')?.addEventListener('click', async () => {
+		try {
+			updateResponse({ status: 'loading', message: 'Making POST request...' });
+			const response = await api.post('https://jsonplaceholder.typicode.com/posts', {
+				title: 'Test Post',
+				body: 'This is a test post from our API utility',
+				userId: 1,
+			});
+			updateResponse(response);
+			showToast.success('POST请求成功', '数据提交完成');
+		} catch (error) {
+			updateResponse({ error: error instanceof Error ? error.message : 'Unknown error' });
+			handleError(error, 'POST请求');
+		}
+	});
+
+	// Toast 演示
+	document.getElementById('toast-success')?.addEventListener('click', () => {
+		showToast.success('操作成功！', '这是一个成功提示消息');
+	});
+
+	document.getElementById('toast-warning')?.addEventListener('click', () => {
+		showToast.warning('注意事项', '这是一个警告提示消息，请注意检查');
+	});
+
+	document.getElementById('toast-error')?.addEventListener('click', () => {
+		showToast.error('操作失败', '这是一个错误提示消息，错误会持久显示');
+	});
+
+	document.getElementById('toast-info')?.addEventListener('click', () => {
+		showToast.info('提示信息', '这是一个普通的信息提示');
+	});
+
+	document.getElementById('clear-toasts')?.addEventListener('click', () => {
+		toast.clear();
+		showToast.info('已清除', '所有通知已清除');
+	});
+
+	// 错误测试
+	document.getElementById('test-js-error')?.addEventListener('click', () => {
+		// 故意抛出JavaScript错误
+		throw new Error('这是一个测试用的JavaScript错误');
+	});
+
+	document.getElementById('test-promise-rejection')?.addEventListener('click', () => {
+		// 创建一个rejected Promise
+		Promise.reject(new Error('这是一个测试用的Promise rejection错误'))
+			.catch(() => {
+				// 空catch让unhandledrejection事件触发
+			});
+	});
+
+	document.getElementById('test-network-error')?.addEventListener('click', async () => {
+		try {
+			// 故意请求一个不存在的API
+			await api.get('https://nonexistent-api-endpoint-12345.com/test');
+		} catch (error) {
+			handleError(error, '网络错误测试');
+		}
+	});
+
+	document.getElementById('test-sentry-capture')?.addEventListener('click', () => {
+		// 手动向Sentry发送错误
+		Sentry.captureMessage('手动测试错误', {
+			level: 'warning',
+			tags: {
+				testType: 'manual',
+				component: 'welcome-demo'
+			},
+			extra: {
+				timestamp: new Date().toISOString(),
+				userAction: 'manual-error-test'
+			}
+		});
+		
+		showToast.info('错误已上报', '手动错误已发送到Sentry监控系统');
+	});
+
+	// 页面加载完成时显示欢迎消息
+	document.addEventListener('DOMContentLoaded', () => {
+		setTimeout(() => {
+			showToast.success('页面加载完成', '欢迎使用前端SSG模板！');
+		}, 1000);
+	});
+</script>

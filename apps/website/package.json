@@ -1,0 +1,39 @@
+{
+  "name": "website",
+  "version": "0.0.2",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "pnpm astro check && astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "lint": "oxlint .",
+    "lint:fix": "oxlint --fix .",
+    "format": "oxfmt --check .",
+    "format:fix": "oxfmt --write .",
+    "check": "pnpm run lint && pnpm run format",
+    "check:fix": "pnpm run lint:fix && pnpm run format:fix"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.6",
+    "@sentry/astro": "^10.38.0",
+    "@tailwindcss/vite": "^4.1.18",
+    "astro": "^5.17.1",
+    "tailwindcss": "^4.1.18",
+    "typescript": "^5.9.3"
+  },
+  "devDependencies": {
+    "git-cz": "^4.9.0",
+    "oxfmt": "^0.28.0",
+    "oxlint": "^1.43.0"
+  },
+  "lint-staged": {
+    "*.{js,jsx,ts,tsx,mjs,cjs}": [
+      "oxlint --fix",
+      "oxfmt --write --no-error-on-unmatched-pattern"
+    ],
+    "*.{json,md,css,scss,html,yml,yaml}": [
+      "oxfmt --write --no-error-on-unmatched-pattern"
+    ]
+  }
+}

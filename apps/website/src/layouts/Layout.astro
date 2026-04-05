@@ -1,0 +1,57 @@
+---
+import '../styles/global.css';
+import ErrorBoundary from '../components/ErrorBoundary.astro';
+
+export interface Props {
+	title?: string;
+	description?: string;
+	lang?: string;
+	bodyClass?: string;
+}
+
+const {
+	title = 'Builder Hub',
+	description = '分享 AI 产品判断、工作流设计、项目复盘与产品构建过程。',
+	lang = 'zh-CN',
+	bodyClass = '',
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="description" content={description} />
+		<title>{title}</title>
+	</head>
+	<body class={bodyClass}>
+		<div id="toast-container" class="fixed top-4 right-4 z-50 space-y-2"></div>
+		<slot />
+		<ErrorBoundary showDetails={import.meta.env.DEV} />
+		<script>
+			import '../sentry.client.config.ts';
+			import '../utils/toast.ts';
+		</script>
+	</body>
+</html>
+
+<style>
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+		width: 100%;
+		min-height: 100vh;
+	}
+
+	body {
+		font-family: "Inter", "PingFang SC", "Noto Sans SC", system-ui, sans-serif;
+	}
+
+	#toast-container {
+		z-index: 1000;
+	}
+</style>
