@@ -1,0 +1,164 @@
+---
+import PageFooter from '../components/person/PageFooter.astro';
+import SiteHeader from '../components/person/SiteHeader.astro';
+import { methodsPage, toneStyles } from '../data/person-site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="文章与方法论 | Builder Hub" description={methodsPage.description}>
+	<div class="page-shell">
+		<SiteHeader active="methods" variant="content" />
+		<main>
+			<section>
+				<div class="mx-auto flex max-w-[1440px] flex-col items-center gap-4 px-6 pb-[60px] pt-[80px] text-center md:px-12">
+					<h1 class="text-[44px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+						{methodsPage.title}
+					</h1>
+					<p class="max-w-[600px] text-[18px] text-[var(--fg-secondary)]">{methodsPage.description}</p>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto flex max-w-[1440px] flex-wrap justify-center gap-3 px-6 pb-[40px] md:px-12" data-filter-root>
+					{
+						methodsPage.filters.map((filter, index) => (
+							<button
+								type="button"
+								class="filter-chip"
+								data-filter-button
+								data-filter-value={filter}
+								data-active={index === 0 ? 'true' : 'false'}
+								aria-pressed={index === 0 ? 'true' : 'false'}
+							>
+								{filter}
+							</button>
+						))
+					}
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto grid max-w-[1440px] gap-6 px-6 md:grid-cols-2 md:px-12">
+					{
+						methodsPage.articles.map((article) => {
+							const isThought = article.tag === '思考';
+
+							return (
+								<article
+									class:list={[
+										'article-card card-surface card-secondary flex flex-col',
+										isThought ? 'gap-4 p-7' : 'gap-3 p-6',
+									]}
+									data-article-card
+									data-filter-category={article.tag}
+								>
+									<div class:list={[toneStyles[article.tone].badge, 'w-fit rounded-full px-3 py-1 text-[12px] font-medium']}>
+										{article.tag}
+									</div>
+									<h2 class:list={['text-[18px] text-[var(--fg-primary)]', isThought ? 'font-semibold' : 'font-bold']}>
+										{article.title}
+									</h2>
+									<p class:list={['text-[14px] text-[var(--fg-secondary)]', isThought ? 'leading-[1.6]' : 'leading-[1.5]']}>
+										{article.description}
+									</p>
+									<div class="mt-auto space-y-2">
+										<p class="text-[13px] text-[var(--fg-muted)]">{article.meta}</p>
+										{article.cta && <p class="text-[14px] font-medium text-[var(--accent-primary)]">{article.cta}</p>}
+									</div>
+								</article>
+							);
+						})
+					}
+				</div>
+				<p class="mx-auto mt-8 hidden max-w-[1440px] px-6 text-center text-[14px] text-[var(--fg-muted)] md:px-12" data-empty-state>
+					当前筛选下暂无内容。
+				</p>
+			</section>
+		</main>
+		<PageFooter variant="content" />
+	</div>
+</Layout>
+
+<script>
+	const filterRoot = document.querySelector<HTMLElement>('[data-filter-root]');
+	const emptyState = document.querySelector<HTMLElement>('[data-empty-state]');
+
+	if (filterRoot && emptyState) {
+		const buttons = Array.from(filterRoot.querySelectorAll<HTMLButtonElement>('[data-filter-button]'));
+		const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-article-card]'));
+		const allowedFilters = new Set(
+			buttons
+				.map((button) => button.getAttribute('data-filter-value'))
+				.filter(Boolean),
+		);
+
+		const updateUrl = (filter: string) => {
+			const url = new URL(window.location.href);
+
+			if (filter === '全部') {
+				url.searchParams.delete('filter');
+			} else {
+				url.searchParams.set('filter', filter);
+			}
+
+			window.history.replaceState({}, '', url);
+		};
+
+		const applyFilter = (filter: string, syncUrl = true) => {
+			const activeFilter = allowedFilters.has(filter) ? filter : '全部';
+			let visibleCount = 0;
+
+			buttons.forEach((button) => {
+				const isActive = button.getAttribute('data-filter-value') === activeFilter;
+				button.setAttribute('data-active', String(isActive));
+				button.setAttribute('aria-pressed', String(isActive));
+			});
+
+			cards.forEach((card) => {
+				const category = card.getAttribute('data-filter-category');
+				const shouldShow = activeFilter === '全部' || category === activeFilter;
+				card.hidden = !shouldShow;
+
+				if (shouldShow) {
+					visibleCount += 1;
+				}
+			});
+
+			emptyState.hidden = visibleCount > 0;
+
+			if (syncUrl) {
+				updateUrl(activeFilter);
+			}
+		};
+
+		const initialFilter = new URL(window.location.href).searchParams.get('filter') ?? '全部';
+		applyFilter(initialFilter, false);
+
+		buttons.forEach((button) => {
+			button.addEventListener('click', () => {
+				const filter = button.getAttribute('data-filter-value') ?? '全部';
+				applyFilter(filter);
+			});
+		});
+	}
+</script>
+
+<style>
+	.filter-chip {
+		border-radius: 9999px;
+		background: var(--surface-secondary);
+		padding: 8px 20px;
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--fg-secondary);
+	}
+
+	.filter-chip[data-active='true'] {
+		background: var(--surface-inverse);
+		color: var(--fg-inverse);
+	}
+
+	.article-card[hidden] {
+		display: none;
+	}
+</style>

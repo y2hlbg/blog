@@ -1,0 +1,100 @@
+---
+import Icon from '../components/person/Icon.astro';
+import PageFooter from '../components/person/PageFooter.astro';
+import SiteHeader from '../components/person/SiteHeader.astro';
+import { projectsPage, toneStyles } from '../data/person-site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="项目与复盘 | Builder Hub" description={projectsPage.description}>
+	<div class="page-shell">
+		<SiteHeader active="projects" variant="content" />
+		<main>
+			<section>
+				<div class="mx-auto flex max-w-[1440px] flex-col items-center gap-4 px-6 pb-[60px] pt-[80px] text-center md:px-12">
+					<h1 class="text-[44px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+						{projectsPage.title}
+					</h1>
+					<p class="max-w-[600px] text-[18px] text-[var(--fg-secondary)]">{projectsPage.description}</p>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] px-6 pb-[40px] md:px-12">
+					<div class="overflow-hidden rounded-[16px] bg-[var(--surface-secondary)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+						<div class="grid h-[320px] lg:grid-cols-[480px_1fr]">
+							<div class="h-full bg-[var(--surface-secondary)]">
+								<img
+									src="/images/workflow-engine.svg"
+									alt="智能工作流引擎 v2 视觉稿"
+									class="h-full w-full object-cover"
+									width="480"
+									height="320"
+								/>
+							</div>
+							<div class="flex h-full flex-col justify-center gap-4 p-8">
+								<div class="w-fit rounded-full bg-[#E8F5E9] px-3 py-1 text-[12px] font-medium text-[#43A047]">
+									{projectsPage.featured.status}
+								</div>
+								<h2 class="text-[28px] font-bold text-[var(--fg-primary)]">
+									{projectsPage.featured.title}
+								</h2>
+								<p class="text-[15px] text-[var(--fg-secondary)]">{projectsPage.featured.description}</p>
+								<div>
+									<a
+										href="/contact"
+										class="inline-flex items-center justify-center rounded-[8px] bg-[var(--accent-primary)] px-[24px] py-[12px] text-[14px] font-semibold text-[var(--fg-inverse)]"
+									>
+										{projectsPage.featured.cta}
+									</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto grid max-w-[1440px] gap-6 px-6 md:grid-cols-2 md:px-12">
+					{
+						projectsPage.projects.map((project) => (
+							<article class="card-surface card-secondary flex h-full flex-col gap-3 p-6">
+								<div class:list={[toneStyles[project.tone].badge, 'w-fit rounded-full px-3 py-1 text-[12px] font-medium']}>
+									{project.status}
+								</div>
+								<h2 class="text-[20px] font-bold text-[var(--fg-primary)]">{project.title}</h2>
+								<p class="text-[14px] text-[var(--fg-secondary)]">{project.description}</p>
+								<div class="mt-auto space-y-2">
+									<p class="text-[13px] text-[var(--fg-muted)]">{project.meta}</p>
+									<p class="text-[14px] font-medium text-[var(--accent-primary)]">查看复盘 →</p>
+								</div>
+							</article>
+						))
+					}
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] px-6 pb-[40px] pt-[60px] md:px-12">
+					<div class="space-y-8">
+						<h2 class="text-center text-[28px] font-bold tracking-[-0.03em] text-[var(--fg-primary)]">
+							关键复盘洞察
+						</h2>
+						<div class="grid gap-6 lg:grid-cols-3">
+							{
+								projectsPage.insights.map((insight) => (
+									<article class="card-surface card-secondary flex h-full flex-col items-center gap-3 p-6 text-center">
+										<Icon name={insight.icon} class="h-8 w-8 text-[var(--accent-primary)]" />
+										<h3 class="text-[16px] font-semibold text-[var(--fg-primary)]">{insight.title}</h3>
+										<p class="text-[14px] text-[var(--fg-secondary)]">{insight.description}</p>
+									</article>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<PageFooter variant="content" />
+	</div>
+</Layout>

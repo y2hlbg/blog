@@ -1,0 +1,125 @@
+---
+import Icon from '../components/person/Icon.astro';
+import PageFooter from '../components/person/PageFooter.astro';
+import SiteHeader from '../components/person/SiteHeader.astro';
+import { productsPage, toneStyles } from '../data/person-site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="产品与工具 | Builder Hub" description={productsPage.description}>
+	<div class="page-shell">
+		<SiteHeader active="products" variant="content" />
+		<main>
+			<section>
+				<div class="mx-auto flex max-w-[1440px] flex-col items-center gap-4 px-6 pb-[60px] pt-[80px] text-center md:px-12">
+					<h1 class="text-[44px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+						{productsPage.title}
+					</h1>
+					<p class="max-w-[600px] text-[18px] text-[var(--fg-secondary)]">{productsPage.description}</p>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] px-6 pb-[40px] md:px-12">
+					<div class="overflow-hidden rounded-[16px] bg-[var(--surface-secondary)] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
+						<div class="grid h-[420px] lg:grid-cols-[520px_1fr]">
+							<div class="h-full bg-[var(--surface-secondary)]">
+								<img
+									src="/images/generated-1775391287326.png"
+									alt="FlowHarness 产品界面"
+									class="h-full w-full object-cover"
+									width="520"
+									height="420"
+								/>
+							</div>
+							<div class="flex h-full flex-col justify-center gap-4 p-[36px]">
+								<h2 class="text-[32px] font-bold text-[var(--fg-primary)]">
+									{productsPage.featured.title}
+								</h2>
+								<p class="text-[16px] font-medium text-[var(--accent-primary)]">{productsPage.featured.tagline}</p>
+								<p class="text-[14px] leading-[1.6] text-[var(--fg-secondary)]">{productsPage.featured.description}</p>
+								<ul class="space-y-[10px]">
+									{
+										productsPage.featured.features.map((feature) => (
+											<li class="flex items-start gap-3 text-[14px] text-[var(--fg-secondary)]">
+												<Icon name="check" class="mt-0.5 h-[18px] w-[18px] shrink-0 text-[#43A047]" />
+												<span>{feature}</span>
+											</li>
+										))
+									}
+								</ul>
+								<div class="flex flex-wrap gap-[12px]">
+									{
+										productsPage.featured.actions.map((action) => (
+											<a
+												href={action.href}
+												class:list={[
+													'inline-flex items-center justify-center rounded-[8px] px-[24px] py-[12px] text-[14px] font-semibold',
+													action.variant === 'primary'
+														? 'bg-[var(--accent-primary)] text-[var(--fg-inverse)]'
+														: 'border border-[var(--accent-primary)] text-[var(--accent-primary)]',
+												]}
+											>
+												{action.label}
+											</a>
+										))
+									}
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] space-y-6 px-6 pb-[40px] pt-[20px] md:px-12">
+					<h2 class="text-[28px] font-bold tracking-[-0.03em] text-[var(--fg-primary)]">更多产品</h2>
+					<div class="grid gap-6 lg:grid-cols-3">
+						{
+							productsPage.otherProducts.map((product) => (
+								<article class="card-surface card-secondary flex h-full flex-col gap-3 p-6">
+									<Icon name={product.icon} class="h-9 w-9 text-[var(--accent-primary)]" />
+									<h3 class="text-[20px] font-bold text-[var(--fg-primary)]">{product.title}</h3>
+									<p class="text-[14px] text-[var(--fg-secondary)]">{product.description}</p>
+									<div class="mt-auto">
+										{
+											product.status === '规划中' ? (
+												<span class="inline-flex rounded-full border border-[var(--fg-muted)] px-3 py-1 text-[12px] font-medium text-[var(--fg-muted)]">
+													{product.status}
+												</span>
+											) : (
+												<span class:list={[toneStyles[product.tone].badge, 'inline-flex rounded-full px-3 py-1 text-[12px] font-medium']}>
+													{product.status}
+												</span>
+											)
+										}
+									</div>
+								</article>
+							))
+						}
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] space-y-6 px-6 py-[40px] md:px-12">
+					<h2 class="text-[28px] font-bold tracking-[-0.03em] text-[var(--fg-primary)]">常见问题</h2>
+					<div class="card-surface overflow-hidden px-6 md:px-8">
+						{
+							productsPage.faqs.map((faq) => (
+								<details class="faq-item">
+									<summary class="faq-summary">
+										<span>{faq.question}</span>
+										<Icon name="chevron-down" class="faq-chevron h-5 w-5 shrink-0" />
+									</summary>
+									<p class="faq-answer">{faq.answer}</p>
+								</details>
+							))
+						}
+					</div>
+				</div>
+			</section>
+		</main>
+		<PageFooter variant="content" />
+	</div>
+</Layout>

@@ -1,0 +1,189 @@
+---
+import FooterCta from '../components/person/FooterCta.astro';
+import Icon from '../components/person/Icon.astro';
+import SiteHeader from '../components/person/SiteHeader.astro';
+import { homePage, toneStyles } from '../data/person-site';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Builder Hub" description={homePage.hero.description}>
+	<div class="page-shell">
+		<SiteHeader />
+		<main>
+			<section>
+				<div class="mx-auto grid max-w-[1440px] items-center gap-[60px] px-6 pb-[80px] pt-[60px] md:px-[120px] lg:grid-cols-[1fr_280px]">
+					<div class="flex min-w-0 flex-col gap-6">
+						<h1 class="max-w-full text-[42px] font-bold leading-[1.2] text-[var(--fg-primary)]">
+							{homePage.hero.title}
+						</h1>
+						<p class="text-[18px] leading-[1.6] text-[var(--fg-secondary)]">
+							{homePage.hero.description}
+						</p>
+						<div class="flex flex-wrap gap-[12px]">
+							{
+								homePage.hero.actions.map((action) => (
+									<a
+										href={action.href}
+										class:list={[
+											'inline-flex items-center justify-center rounded-full px-[28px] py-[14px] text-[16px]',
+											action.variant === 'primary'
+												? 'bg-[var(--accent-primary)] font-semibold text-[var(--fg-inverse)]'
+												: 'bg-[var(--surface-secondary)] font-medium text-[var(--fg-primary)]',
+										]}
+									>
+										{action.label}
+									</a>
+								))
+							}
+						</div>
+					</div>
+					<div class="flex h-[280px] w-[280px] flex-col items-center justify-center rounded-[16px] bg-[var(--surface-secondary)]">
+						<div class="h-40 w-40 overflow-hidden rounded-full">
+							<img
+								src="/images/generated-1775390860134.png"
+								alt="Builder Hub avatar"
+								width="160"
+								height="160"
+								class="h-full w-full object-cover"
+							/>
+						</div>
+						<p class="mt-4 text-[14px] font-medium text-[var(--fg-muted)]">{homePage.hero.avatarLabel}</p>
+					</div>
+				</div>
+			</section>
+
+			<section class="bg-[var(--surface-secondary)]">
+				<div class="mx-auto max-w-[1440px] px-6 py-[80px] md:px-[120px]">
+					<div class="flex flex-col gap-10">
+						<h2 class="text-[32px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+							{homePage.identity.title}
+						</h2>
+						<div class="grid gap-5 lg:grid-cols-3">
+							{
+								homePage.identity.cards.map((card) => (
+									<article class="card-surface flex h-full flex-col gap-5 p-8">
+										<h3 class="text-[20px] font-bold text-[var(--fg-primary)]">{card.title}</h3>
+										<div class="space-y-2 text-[15px] text-[var(--fg-secondary)]">
+											{
+												card.items.map((item) => (
+													<p>· {item}</p>
+												))
+											}
+										</div>
+									</article>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] px-6 py-[80px] md:px-[120px]">
+					<div class="flex flex-col gap-10">
+						<h2 class="text-[32px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+							{homePage.routing.title}
+						</h2>
+						<div class="grid gap-5 md:grid-cols-2">
+							{
+								homePage.routing.cards.map((card) => (
+									<article class="card-surface card-secondary flex h-full flex-col gap-4 p-8">
+										<div class="space-y-3">
+											<h3 class="text-[20px] font-bold text-[var(--fg-primary)]">{card.title}</h3>
+											<p class="text-[15px] leading-[1.6] text-[var(--fg-secondary)]">{card.description}</p>
+										</div>
+										<div class="pt-1">
+											<a
+												href={card.href}
+												class="inline-flex items-center justify-center rounded-full bg-[var(--accent-primary)] px-5 py-[10px] text-[14px] font-semibold text-[var(--fg-inverse)]"
+											>
+												{card.cta}
+											</a>
+										</div>
+									</article>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="bg-[var(--surface-secondary)]">
+				<div class="mx-auto max-w-[1440px] px-6 py-[80px] md:px-[120px]">
+					<div class="flex flex-col items-center gap-12">
+						<div class="flex flex-col items-center gap-4 text-center">
+							<div class="rounded-full bg-[var(--surface-primary)] px-4 py-[6px]">
+								<span class="text-[13px] font-medium text-[var(--fg-muted)]">{homePage.featured.eyebrow}</span>
+							</div>
+							<h2 class="text-[36px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+								{homePage.featured.title}
+							</h2>
+							<p class="max-w-[600px] text-[16px] text-[var(--fg-secondary)]">{homePage.featured.description}</p>
+						</div>
+						<div class="grid w-full gap-5 lg:grid-cols-2">
+							{
+								[
+									homePage.featured.cards.slice(0, 2),
+									homePage.featured.cards.slice(2, 4),
+								].map((column) => (
+									<div class="flex flex-col gap-5">
+										{
+											column.map((card) => (
+												<article class="card-surface flex h-full flex-col gap-4 p-6">
+													<div class:list={[toneStyles[card.tone].badge, 'w-fit rounded-full px-3 py-1 text-[12px] font-medium']}>
+														{card.tag}
+													</div>
+													<h3 class="text-[18px] font-semibold text-[var(--fg-primary)]">{card.title}</h3>
+													<p class="text-[14px] leading-[1.6] text-[var(--fg-secondary)]">{card.description}</p>
+													<a href={card.href} class="text-[14px] font-medium text-[var(--accent-primary)]">
+														{card.cta}
+													</a>
+												</article>
+											))
+										}
+									</div>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="mx-auto max-w-[1440px] px-6 py-[80px] md:px-[120px]">
+					<div class="flex flex-col items-center gap-12">
+						<div class="flex flex-col items-center gap-4 text-center">
+							<div class="rounded-full bg-[var(--surface-primary)] px-4 py-[6px]">
+								<span class="text-[13px] font-medium text-[var(--fg-muted)]">{homePage.social.eyebrow}</span>
+							</div>
+							<h2 class="text-[36px] font-bold tracking-[-0.04em] text-[var(--fg-primary)]">
+								{homePage.social.title}
+							</h2>
+							<p class="max-w-[500px] text-[16px] text-[var(--fg-secondary)]">{homePage.social.description}</p>
+						</div>
+						<div class="grid w-full gap-4 sm:grid-cols-2 xl:grid-cols-5">
+							{
+								homePage.social.platforms.map((platform) => (
+									<article class="card-surface card-secondary flex h-full flex-col gap-3 p-6">
+										<div class="flex h-6 items-center">
+											{platform.badgeText ? (
+												<span class:list={[platform.title === '小红书' ? 'text-[#FF2442]' : 'text-[var(--accent-primary)]', 'text-[16px] font-extrabold']}>
+													{platform.badgeText}
+												</span>
+											) : (
+												<Icon name={platform.icon!} class="h-6 w-6 text-[var(--fg-primary)]" />
+											)}
+										</div>
+										<h3 class="text-[16px] font-semibold text-[var(--fg-primary)]">{platform.title}</h3>
+										<p class="text-[13px] leading-[1.5] text-[var(--fg-secondary)]">{platform.description}</p>
+									</article>
+								))
+							}
+						</div>
+					</div>
+				</div>
+			</section>
+		</main>
+		<FooterCta />
+	</div>
+</Layout>
