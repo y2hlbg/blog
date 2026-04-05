@@ -1,0 +1,44 @@
+---
+import { homePage } from '../../data/person-site';
+import Icon from './Icon.astro';
+---
+
+<footer class="bg-[var(--surface-inverse)] py-20 text-[var(--fg-inverse)]">
+	<div class="mx-auto flex max-w-[1440px] flex-col items-center gap-8 px-6 text-center md:px-[120px]">
+		<h2 class="max-w-[800px] text-[28px] font-bold leading-[1.4] tracking-[-0.03em]">
+			{homePage.footerCta.title}
+		</h2>
+		<p class="max-w-[600px] text-[16px] text-[#999999]">
+			{homePage.footerCta.description}
+		</p>
+		<div class="flex flex-wrap justify-center gap-4">
+			{
+				homePage.footerCta.actions.map((action) => (
+					<a
+						href={action.href}
+						class:list={[
+							'inline-flex items-center justify-center rounded-full px-8 py-[14px] text-[15px] font-semibold',
+							action.variant === 'primary'
+								? 'bg-[var(--accent-primary)] text-[var(--fg-inverse)]'
+								: 'bg-[#1A1A1A] text-[var(--fg-inverse)]',
+						]}
+					>
+						{action.label}
+					</a>
+				))
+			}
+		</div>
+		<div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-[14px] text-[#999999]">
+			{
+				homePage.footerCta.links.map((link) => (
+					<a href={link.href} class="inline-flex items-center gap-2">
+						<Icon name={link.icon} class="h-4 w-4" />
+						<span>{link.label}</span>
+					</a>
+				))
+			}
+		</div>
+		<div class="h-px w-full bg-[#222222]"></div>
+		<p class="text-[13px] text-[#555555]">© 2026 All rights reserved.</p>
+	</div>
+</footer>

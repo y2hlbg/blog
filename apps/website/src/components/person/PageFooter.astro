@@ -1,0 +1,22 @@
+---
+import { copyrightText } from '../../data/person-site';
+
+export interface Props {
+	variant?: 'content' | 'contact';
+}
+
+const { variant = 'content' } = Astro.props;
+---
+
+<footer class="bg-[var(--surface-primary)]">
+	{variant === 'contact' ? (
+		<div class="mx-auto flex max-w-[1440px] flex-col items-center gap-5 px-6 py-8 md:px-[120px]">
+			<div class="h-px w-full bg-[#EEEEEE]"></div>
+			<p class="text-center text-[13px] text-[var(--fg-muted)]">{copyrightText}</p>
+		</div>
+	) : (
+		<div class="mx-auto max-w-[1440px] px-6 py-10 text-center text-[14px] text-[var(--fg-muted)] md:px-12">
+			{copyrightText}
+		</div>
+	)}
+</footer>

@@ -1,0 +1,338 @@
+---
+export interface Props {
+	variant: 'avatar' | 'project' | 'product';
+	label?: string;
+}
+
+const { variant, label = '' } = Astro.props;
+---
+
+<div class:list={['feature-visual', `feature-visual--${variant}`]}>
+	{variant === 'avatar' && (
+		<>
+			<div class="feature-orbit feature-orbit--one"></div>
+			<div class="feature-orbit feature-orbit--two"></div>
+			<div class="feature-avatar-mark">AI</div>
+			<p class="feature-caption">{label}</p>
+		</>
+	)}
+	{variant === 'project' && (
+		<>
+			<div class="feature-grid"></div>
+			<div class="feature-console">
+				<div class="feature-console__top">
+					<span></span>
+					<span></span>
+					<span></span>
+				</div>
+				<div class="feature-console__row">
+					<div class="feature-console__badge">router</div>
+					<div class="feature-console__line"></div>
+				</div>
+				<div class="feature-console__row">
+					<div class="feature-console__badge feature-console__badge--accent">agent</div>
+					<div class="feature-console__line feature-console__line--short"></div>
+				</div>
+				<div class="feature-console__row">
+					<div class="feature-console__badge feature-console__badge--muted">retry</div>
+					<div class="feature-console__line"></div>
+				</div>
+			</div>
+		</>
+	)}
+	{variant === 'product' && (
+		<>
+			<div class="feature-grid feature-grid--dense"></div>
+			<div class="feature-dashboard">
+				<div class="feature-dashboard__card">
+					<div class="feature-dashboard__eyebrow">Flow</div>
+					<div class="feature-dashboard__curve"></div>
+				</div>
+				<div class="feature-dashboard__card feature-dashboard__card--tall">
+					<div class="feature-dashboard__nodes">
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+				</div>
+				<div class="feature-dashboard__card">
+					<div class="feature-dashboard__bars">
+						<span></span>
+						<span></span>
+						<span></span>
+					</div>
+				</div>
+			</div>
+		</>
+	)}
+</div>
+
+<style>
+	.feature-visual {
+		position: relative;
+		overflow: hidden;
+		isolation: isolate;
+		height: 100%;
+		width: 100%;
+		border-radius: 1.5rem;
+		background:
+			radial-gradient(circle at top left, rgba(255, 255, 255, 0.95), transparent 36%),
+			linear-gradient(160deg, rgba(17, 19, 24, 0.92), rgba(23, 99, 209, 0.78));
+	}
+
+	.feature-visual::before {
+		position: absolute;
+		inset: auto -12% -35% auto;
+		height: 16rem;
+		width: 16rem;
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.14);
+		content: '';
+		filter: blur(2px);
+	}
+
+	.feature-visual::after {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.06) 1px, transparent 1px);
+		background-position: center;
+		background-size: 2.6rem 2.6rem;
+		content: '';
+		mix-blend-mode: soft-light;
+		opacity: 0.45;
+	}
+
+	.feature-visual--avatar {
+		display: flex;
+		min-height: 17.5rem;
+		align-items: center;
+		justify-content: center;
+		background:
+			radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.85), transparent 30%),
+			radial-gradient(circle at 75% 28%, rgba(80, 167, 255, 0.4), transparent 26%),
+			linear-gradient(145deg, rgba(19, 24, 37, 0.95), rgba(23, 99, 209, 0.88));
+	}
+
+	.feature-orbit {
+		position: absolute;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.24);
+		opacity: 0.6;
+	}
+
+	.feature-orbit--one {
+		height: 13rem;
+		width: 13rem;
+		animation: orbit 16s linear infinite;
+	}
+
+	.feature-orbit--two {
+		height: 18rem;
+		width: 18rem;
+		animation: orbit 20s linear infinite reverse;
+	}
+
+	.feature-avatar-mark {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		height: 10rem;
+		width: 10rem;
+		place-items: center;
+		border-radius: 9999px;
+		border: 1px solid rgba(255, 255, 255, 0.22);
+		background:
+			linear-gradient(145deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.08));
+		color: rgba(251, 250, 246, 0.96);
+		font-size: 2.75rem;
+		font-weight: 700;
+		letter-spacing: -0.08em;
+		box-shadow: 0 24px 70px rgba(4, 9, 20, 0.28);
+		backdrop-filter: blur(24px);
+	}
+
+	.feature-caption {
+		position: absolute;
+		bottom: 1.25rem;
+		left: 50%;
+		z-index: 1;
+		margin: 0;
+		transform: translateX(-50%);
+		color: rgba(251, 250, 246, 0.78);
+		font-size: 0.875rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	.feature-visual--project,
+	.feature-visual--product {
+		min-height: 100%;
+	}
+
+	.feature-grid {
+		position: absolute;
+		inset: 0;
+		background-image:
+			linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+			linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+		background-size: 3rem 3rem;
+		opacity: 0.3;
+	}
+
+	.feature-grid--dense {
+		background-size: 2.25rem 2.25rem;
+	}
+
+	.feature-console {
+		position: relative;
+		z-index: 1;
+		margin: 2rem;
+		display: flex;
+		height: calc(100% - 4rem);
+		flex-direction: column;
+		gap: 1rem;
+		border-radius: 1.25rem;
+		border: 1px solid rgba(255, 255, 255, 0.16);
+		background: rgba(8, 11, 18, 0.46);
+		padding: 1.25rem;
+		backdrop-filter: blur(18px);
+	}
+
+	.feature-console__top {
+		display: flex;
+		gap: 0.45rem;
+	}
+
+	.feature-console__top span {
+		height: 0.65rem;
+		width: 0.65rem;
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.5);
+	}
+
+	.feature-console__row {
+		display: flex;
+		align-items: center;
+		gap: 0.9rem;
+	}
+
+	.feature-console__badge {
+		border-radius: 9999px;
+		background: rgba(255, 255, 255, 0.1);
+		padding: 0.35rem 0.8rem;
+		color: rgba(251, 250, 246, 0.82);
+		font-size: 0.75rem;
+		font-weight: 600;
+		letter-spacing: 0.02em;
+		text-transform: uppercase;
+	}
+
+	.feature-console__badge--accent {
+		background: rgba(61, 148, 255, 0.2);
+	}
+
+	.feature-console__badge--muted {
+		background: rgba(103, 221, 139, 0.18);
+	}
+
+	.feature-console__line {
+		flex: 1;
+		height: 0.6rem;
+		border-radius: 9999px;
+		background: linear-gradient(90deg, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.08));
+	}
+
+	.feature-console__line--short {
+		max-width: 8rem;
+	}
+
+	.feature-dashboard {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		height: 100%;
+		grid-template-columns: 1.3fr 1fr;
+		grid-template-rows: 1fr 0.9fr;
+		gap: 1rem;
+		padding: 1.5rem;
+	}
+
+	.feature-dashboard__card {
+		border-radius: 1.25rem;
+		border: 1px solid rgba(255, 255, 255, 0.14);
+		background: rgba(9, 12, 18, 0.42);
+		padding: 1rem;
+		backdrop-filter: blur(18px);
+	}
+
+	.feature-dashboard__card--tall {
+		grid-row: span 2;
+	}
+
+	.feature-dashboard__eyebrow {
+		color: rgba(251, 250, 246, 0.72);
+		font-size: 0.85rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+	}
+
+	.feature-dashboard__curve {
+		margin-top: 2rem;
+		height: 4.5rem;
+		border-radius: 9999px 9999px 0 0;
+		border-top: 2px solid rgba(251, 250, 246, 0.72);
+		border-left: 2px solid rgba(251, 250, 246, 0.2);
+	}
+
+	.feature-dashboard__nodes {
+		display: grid;
+		height: 100%;
+		place-items: center;
+	}
+
+	.feature-dashboard__nodes span {
+		display: block;
+		height: 4rem;
+		width: 4rem;
+		border-radius: 1.25rem;
+		background: linear-gradient(145deg, rgba(61, 148, 255, 0.45), rgba(255, 255, 255, 0.12));
+		box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12) inset;
+	}
+
+	.feature-dashboard__bars {
+		display: flex;
+		height: 100%;
+		align-items: end;
+		gap: 0.65rem;
+	}
+
+	.feature-dashboard__bars span {
+		flex: 1;
+		border-radius: 9999px 9999px 0 0;
+		background: linear-gradient(180deg, rgba(255, 255, 255, 0.75), rgba(61, 148, 255, 0.28));
+	}
+
+	.feature-dashboard__bars span:nth-child(1) {
+		height: 30%;
+	}
+
+	.feature-dashboard__bars span:nth-child(2) {
+		height: 72%;
+	}
+
+	.feature-dashboard__bars span:nth-child(3) {
+		height: 52%;
+	}
+
+	@keyframes orbit {
+		from {
+			transform: rotate(0deg);
+		}
+		to {
+			transform: rotate(360deg);
+		}
+	}
+</style>

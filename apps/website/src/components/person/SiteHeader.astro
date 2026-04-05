@@ -1,0 +1,53 @@
+---
+import { navItems } from '../../data/person-site';
+import type { NavKey } from '../../data/person-site';
+
+export interface Props {
+	active?: NavKey;
+	variant?: 'home' | 'content' | 'contact';
+}
+
+const { active, variant = 'home' } = Astro.props;
+const maxClass = 'mx-auto max-w-[1440px]';
+const paddingClass =
+	variant === 'content'
+		? 'px-6 py-4 md:px-12'
+		: variant === 'contact'
+			? 'px-6 py-4 md:px-[120px]'
+			: 'px-6 py-5 md:px-[120px]';
+const logoClass = variant === 'contact' ? 'text-[18px]' : 'text-[20px]';
+const navTextSizeClass = variant === 'contact' ? 'text-[14px]' : 'text-[15px]';
+const isContactVariant = variant === 'contact';
+---
+
+<header class="bg-[var(--surface-primary)]">
+	<div class:list={[maxClass, paddingClass, 'flex items-center justify-between']}>
+		<a href="/" class:list={[logoClass, 'font-bold tracking-[-0.04em] text-[var(--fg-primary)]']}>
+			Builder Hub
+		</a>
+		<nav class:list={['hidden items-center gap-8 md:flex', navTextSizeClass, 'font-medium']}>
+			{
+				navItems.map((item) => (
+					<a
+						href={item.href}
+						class:list={[
+							active === item.key
+								? isContactVariant
+									? 'text-[var(--accent-primary)] font-semibold'
+									: 'text-[var(--fg-primary)]'
+								: 'text-[var(--fg-secondary)]',
+						]}
+					>
+						{item.label}
+					</a>
+				))
+			}
+		</nav>
+		<a
+			href="/contact"
+			class="rounded-full bg-[var(--surface-secondary)] px-4 py-2 text-sm font-medium text-[var(--fg-primary)] md:hidden"
+		>
+			联系
+		</a>
+	</div>
+</header>
